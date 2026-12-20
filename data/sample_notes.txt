@@ -1,0 +1,3 @@
+[1] (Sample source A) UPI is a system that lets people transfer money between bank accounts instantly using a mobile phone.
+[2] (Sample source B) Rural users often depend on small local shops and agents to help them make digital payments.
+[3] (Sample source C) Limited internet connectivity and low digital literacy are commonly cited barriers to digital payments in rural areas.

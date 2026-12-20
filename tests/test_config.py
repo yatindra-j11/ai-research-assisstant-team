@@ -6,7 +6,7 @@ def test_defaults(monkeypatch):
         monkeypatch.delenv(key, raising=False)
     s = get_settings()
     assert s.model == "gemini-3.5-flash"
-    assert s.max_tokens == 1500
+    assert s.max_tokens == 4000
     assert s.db_path.name == "runs.db"
 
 

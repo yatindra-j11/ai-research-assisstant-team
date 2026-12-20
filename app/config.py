@@ -16,6 +16,7 @@ class Settings:
     model: str
     temperature: float
     max_tokens: int
+    thinking_level: str
     db_path: Path
 
 
@@ -25,6 +26,7 @@ def get_settings() -> Settings:
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         model = os.getenv("LLM_MODEL", "gemini-3.5-flash"),
         temperature=float(os.getenv("LLM_TEMPERATURE", "0.3")),
-        max_tokens=int(os.getenv("LLM_MAX_TOKENS", "1500")),
+        max_tokens=int(os.getenv("LLM_MAX_TOKENS", "4000")),
+        thinking_level=os.getenv("LLM_THINKING_LEVEL", "low"),
         db_path=Path(os.getenv("DB_PATH", str(BASE_DIR / "data" / "runs.db"))),
     )

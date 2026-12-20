@@ -90,6 +90,11 @@ class LLMClient:
             response_mime_type=(
                 "application/json" if json_mode else "text/plain"
             ),
+            # Gemini 3.x thinks by default and thinking tokens count toward
+            # max_output_tokens, so keep thinking low to leave room for the answer.
+            thinking_config=types.ThinkingConfig(
+                thinking_level=self.settings.thinking_level
+            ),
         )
 
         # Measure response latency
@@ -104,15 +109,29 @@ class LLMClient:
         latency = time.perf_counter() - start
 
         usage = response.usage_metadata
+        text = response.text or ""
+
+        if not text:
+            finish = None
+            if getattr(response, "candidates", None):
+                finish = response.candidates[0].finish_reason
+            raise RuntimeError(
+                f"Gemini returned no text (finish_reason={finish}). "
+                "Try raising LLM_MAX_TOKENS or lowering LLM_THINKING_LEVEL."
+            )
+
+        # Thinking tokens are billed as output but reported separately.
+        completion = (
+            ((usage.candidates_token_count or 0) + (usage.thoughts_token_count or 0))
+            if usage else 0
+        )
 
         return LLMResponse(
-            text=response.text or "",
+            text=text,
             prompt_tokens=(
                 (usage.prompt_token_count or 0) if usage else 0
             ),
-            completion_tokens=(
-                (usage.candidates_token_count or 0) if usage else 0
-            ),
+            completion_tokens=completion,
             model=self.model,
             latency_s=latency,
         )

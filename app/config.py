@@ -23,7 +23,7 @@ def get_settings() -> Settings:
     """Read settings at call time so tests can override env vars."""
     return Settings(
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-        model=os.getenv("LLM_MODEL", "llama-3.3-70b-versatile"),
+        model = os.getenv("LLM_MODEL", "gemini-3.5-flash"),
         temperature=float(os.getenv("LLM_TEMPERATURE", "0.3")),
         max_tokens=int(os.getenv("LLM_MAX_TOKENS", "1500")),
         db_path=Path(os.getenv("DB_PATH", str(BASE_DIR / "data" / "runs.db"))),

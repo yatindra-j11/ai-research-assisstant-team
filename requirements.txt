@@ -1,9 +1,4 @@
-anthropic          # or groq, or google-generativeai
-mcp                # official MCP SDK
-duckduckgo-search
-streamlit
-pytest
-python-dotenv
 google-genai>=1,<4
-langgraph>=1,<2
-uvicorn[standard]>=0.30,<1
+python-dotenv
+pytest
+ddgs

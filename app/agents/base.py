@@ -18,7 +18,7 @@ class BaseAgent:
     name = "base"
     goal = "Be a helpful assistant."
     system_prompt = "You are a helpful assistant."
-    max_memory_messages = 10  # keep context small (see Context Engineering later)
+    max_memory_messages = 10  # keep context small
 
     def __init__(self, llm: LLMClient | None = None, run_id: int | None = None):
         self.llm = llm or LLMClient()
